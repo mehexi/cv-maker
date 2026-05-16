@@ -125,7 +125,7 @@ export function DefaultTheme({ data }: DefaultThemeProps) {
                     : ""}
                 </p>
                 <p style={styles.entryDate}>
-                  {exp.startDate} \u2013 {exp.endDate}
+                  {exp.startDate} - {exp.endDate}
                 </p>
               </div>
               {exp.bullets.filter(Boolean).length > 0 && (
@@ -155,7 +155,7 @@ export function DefaultTheme({ data }: DefaultThemeProps) {
                     : ""}
                 </p>
                 <p style={styles.entryDate}>
-                  {edu.startDate} \u2013 {edu.endDate}
+                  {edu.startDate} - {edu.endDate}
                 </p>
               </div>
               {edu.gpa && <p style={styles.gpa}>GPA: {edu.gpa}</p>}

@@ -102,7 +102,7 @@ export function AIModal({
                   onClick={onApply}
                   className="inline-flex items-center justify-center rounded-lg bg-primary text-primary-foreground px-4 py-2 text-sm font-medium hover:bg-primary/80 transition-colors"
                 >
-                  ✓ Looks good \u2014 Apply
+                  ✓ Looks good  Apply
                 </button>
               </div>
             </div>

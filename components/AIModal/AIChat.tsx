@@ -27,7 +27,7 @@ export function AIChat({ value, onChange, onGenerate, disabled }: AIChatProps) {
           disabled={!value.trim() || disabled}
           className="inline-flex items-center justify-center rounded-lg bg-primary text-primary-foreground px-4 py-2 text-sm font-medium transition-all hover:bg-primary/80 disabled:pointer-events-none disabled:opacity-50"
         >
-          Generate CV \u2192
+          Generate CV
         </button>
       </div>
     </div>
