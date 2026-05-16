@@ -2,9 +2,11 @@
 
 import React from "react";
 import { useCVData } from "@/hooks/useCVData";
+import { useAIModal } from "@/hooks/useAIModal";
 import { InputPanel } from "@/components/InputPanel/InputPanel";
 import { PreviewPanel } from "@/components/PreviewPanel/PreviewPanel";
 import { DownloadButton } from "@/components/shared/DownloadButton";
+import { AIModal } from "@/components/AIModal/AIModal";
 import { Button } from "@/components/ui/button";
 
 type MobileTab = "form" | "preview";
@@ -12,6 +14,7 @@ type MobileTab = "form" | "preview";
 export default function Home() {
   const {
     cvData,
+    setCvData,
     updatePersonal,
     updateSummary,
     addExperience,
@@ -29,6 +32,7 @@ export default function Home() {
     removeCertification,
   } = useCVData();
 
+  const aiModal = useAIModal(setCvData);
   const [mobileTab, setMobileTab] = React.useState<MobileTab>("form");
 
   return (
@@ -37,7 +41,17 @@ export default function Home() {
       <header className="sticky top-0 z-10 border-b bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60">
         <div className="flex items-center justify-between px-4 h-14 max-w-7xl mx-auto">
           <h1 className="font-semibold text-lg">CV Builder</h1>
-          <DownloadButton fileName={cvData.personal.fullName || undefined} />
+          <div className="flex items-center gap-2">
+            <Button
+              onClick={aiModal.open}
+              size="sm"
+              variant="outline"
+              className="gap-1.5"
+            >
+              <span className="text-yellow-500">✦</span> Fill with AI
+            </Button>
+            <DownloadButton fileName={cvData.personal.fullName || undefined} />
+          </div>
         </div>
       </header>
 
@@ -68,6 +82,7 @@ export default function Home() {
           <div className={`min-h-0 ${mobileTab === "preview" ? "hidden lg:block" : ""}`}>
             <InputPanel
               cvData={cvData}
+              onOpenAI={aiModal.open}
               updatePersonal={updatePersonal}
               updateSummary={updateSummary}
               addExperience={addExperience}
@@ -92,6 +107,20 @@ export default function Home() {
           </div>
         </div>
       </main>
+
+      {/* AI Modal */}
+      <AIModal
+        isOpen={aiModal.isOpen}
+        onClose={aiModal.close}
+        modalState={aiModal.modalState}
+        description={aiModal.description}
+        onDescriptionChange={aiModal.setDescription}
+        previewText={aiModal.previewText}
+        errorMessage={aiModal.errorMessage}
+        onGenerate={aiModal.generate}
+        onApply={aiModal.apply}
+        onReset={aiModal.reset}
+      />
     </div>
   );
 }

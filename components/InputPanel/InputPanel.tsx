@@ -7,10 +7,12 @@ import { EducationSection } from "./EducationSection";
 import { SkillsSection } from "./SkillsSection";
 import { ProjectsSection } from "./ProjectsSection";
 import { CertificationsSection } from "./CertificationsSection";
+import { ModeToggle } from "./ModeToggle";
 import type { CVData } from "@/lib/types";
 
 interface InputPanelProps {
   cvData: CVData
+  onOpenAI: () => void
   updatePersonal: (personal: CVData["personal"]) => void
   updateSummary: (summary: string) => void
   addExperience: () => void
@@ -30,6 +32,7 @@ interface InputPanelProps {
 
 export function InputPanel({
   cvData,
+  onOpenAI,
   updatePersonal,
   updateSummary,
   addExperience,
@@ -48,6 +51,7 @@ export function InputPanel({
 }: InputPanelProps) {
   return (
     <div className="space-y-4">
+      <ModeToggle onOpenAI={onOpenAI} />
       <PersonalInfoSection data={cvData.personal} onChange={updatePersonal} />
       <SummarySection summary={cvData.summary} onChange={updateSummary} />
       <ExperienceSection

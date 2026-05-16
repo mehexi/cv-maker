@@ -142,6 +142,7 @@ export function useCVData() {
 
   return {
     cvData,
+    setCvData,
     updatePersonal,
     updateSummary,
     addExperience,
