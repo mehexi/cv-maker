@@ -6,6 +6,8 @@ import { useAIModal } from "@/hooks/useAIModal";
 import { InputPanel } from "@/components/InputPanel/InputPanel";
 import { PreviewPanel } from "@/components/PreviewPanel/PreviewPanel";
 import { DownloadButton } from "@/components/shared/DownloadButton";
+import { ImportJsonButton } from "@/components/shared/ImportJsonButton";
+import { ExportPromptButton } from "@/components/shared/ExportPromptButton";
 import { AIModal } from "@/components/AIModal/AIModal";
 import { Button } from "@/components/ui/button";
 
@@ -50,6 +52,8 @@ export default function Home() {
             >
               <span className="text-yellow-500">✦</span> Fill with AI
             </Button>
+            <ImportJsonButton onImport={setCvData} />
+            <ExportPromptButton />
             <DownloadButton fileName={cvData.personal.fullName || undefined} />
           </div>
         </div>
